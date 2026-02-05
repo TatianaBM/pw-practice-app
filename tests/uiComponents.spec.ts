@@ -28,6 +28,27 @@ test.describe('Form Layouts Page', () => {
         await expect(usingTheGridEmailInput).toHaveValue('test456@testemail.com')
     })
 
+    test('method fill vs type', async ({ page }) => {
+        const basicForm =  page.locator('nb-card', {hasText: 'Basic form'})
+        const inputEmail = basicForm.getByPlaceholder('Email')
+        const inputPassword = basicForm.getByPlaceholder('Password')
+        // fill()
+        // replaces existing text with the specified text
+        // directly sets the input value; great when typing simulation is unnecessary; 
+        // great for bulk filling of form fields during test setup or execution
+        // fast as there is no typing simulation
+        await inputEmail.fill('myBasicEmailgmail.com')
+
+        // type()
+        // simulates real user keystrokes with a delay between each character
+        // which is useful when testing scenarios like:
+        // Auto-suggestion dropdowns & Validation that occurs on each keystroke
+        // appends tet to the existing content unless cleared before
+        await inputPassword.clear()
+        await inputPassword.type('password12345', {delay: 500})
+
+    })
+
     test('Radio Buttons', async ({page}) => {
         const usingTheGridForm  = page.locator('nb-card', {hasText: 'Using the Grid'})
         // check() wont work here cause our el has class 'visually-hidden'
